@@ -5,6 +5,17 @@ export const generateUniqueId = (prefix: string): string => {
   return `${prefix}_${randomHex}`;
 };
 
+export function generateUsername(name: string) {
+  const clean = (str: string) => str.toLowerCase().replace(/[^a-z0-9]/g, '');
+
+  const [firstName, lastName] = name.split(' ');
+
+  const base = clean(firstName) + clean(lastName);
+  const randomNum = Math.floor(100 + Math.random() * 900); // 3 digit number
+
+  return `${base}${randomNum}`;
+}
+
 const profileImageNameList: string[] = [
   'Kimberly',
   'Easton',
