@@ -1,0 +1,22 @@
+services:
+  redis:
+    image: redis:7.4.3-alpine3.21
+    container_name: blog_redis
+    ports:
+      - "6379:6379"
+    volumes:
+      - redis_data:/data
+    healthcheck:
+      test: ["CMD", "redis-cli", "ping"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+    networks:
+      - blog-network
+
+volumes:
+  redis_data:
+
+networks:
+  blog-network:
+    driver: bridge
